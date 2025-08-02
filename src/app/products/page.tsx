@@ -36,48 +36,49 @@ export default function ProductsPage() {
         </p>
       </header>
 
-      <div className="flex flex-col md:flex-row gap-8">
+      <div className="flex flex-col md:flex-row gap-12">
         <aside className="w-full md:w-1/4 lg:w-1/5">
-          <div className="sticky top-8">
-            <h2 className="text-2xl font-headline font-semibold mb-4 border-b pb-2">
-              فیلترها
-            </h2>
-
-            <div className="relative mb-6">
-              <Input
-                type="text"
-                placeholder="جستجو در محصولات..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pr-10"
-              />
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <div className="sticky top-8 space-y-8">
+             <div>
+                <h3 className="text-xl font-headline font-semibold mb-4">
+                    جستجو
+                </h3>
+                <div className="relative">
+                <Input
+                    type="text"
+                    placeholder="نام محصول..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pr-10"
+                />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
+                </div>
             </div>
 
             <div>
-              <h3 className="text-xl font-headline font-semibold mb-3">
+              <h3 className="text-xl font-headline font-semibold mb-4">
                 دسته‌بندی‌ها
               </h3>
               <RadioGroup
                 defaultValue="all"
                 onValueChange={setSelectedCategory}
-                className="space-y-2"
+                className="space-y-3"
               >
-                <div className="flex items-center justify-end space-x-2 space-x-reverse">
-                  <Label htmlFor="cat-all" className="text-base cursor-pointer">
+                <div className="flex items-center space-x-2 space-x-reverse">
+                   <RadioGroupItem value="all" id="cat-all" />
+                  <Label htmlFor="cat-all" className="text-base font-medium cursor-pointer">
                     همه
                   </Label>
-                  <RadioGroupItem value="all" id="cat-all" />
                 </div>
                 {categories.map((category) => (
                   <div
                     key={category.id}
-                    className="flex items-center justify-end space-x-2 space-x-reverse"
+                    className="flex items-center space-x-2 space-x-reverse"
                   >
-                    <Label htmlFor={`cat-${category.id}`} className="text-base cursor-pointer">
+                    <RadioGroupItem value={category.id} id={`cat-${category.id}`} />
+                    <Label htmlFor={`cat-${category.id}`} className="text-base font-medium cursor-pointer">
                       {category.name}
                     </Label>
-                    <RadioGroupItem value={category.id} id={`cat-${category.id}`} />
                   </div>
                 ))}
               </RadioGroup>
