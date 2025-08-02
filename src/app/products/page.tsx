@@ -9,13 +9,24 @@ import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+
+
+const ITEMS_PER_PAGE = 8;
 
 export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
+    const filtered = products.filter((product) => {
       const matchesCategory =
         selectedCategory === 'all' || product.categoryId === selectedCategory;
       const matchesSearch = product.name
@@ -23,7 +34,35 @@ export default function ProductsPage() {
         .includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
+    return filtered;
   }, [searchQuery, selectedCategory]);
+
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + ITEMS_PER_PAGE;
+    return filteredProducts.slice(startIndex, endIndex);
+  }, [filteredProducts, currentPage]);
+
+  const handleCategoryChange = (value: string) => {
+    setSelectedCategory(value);
+    setCurrentPage(1);
+  }
+  
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchQuery(e.target.value);
+      setCurrentPage(1);
+  }
+
+  const handlePreviousPage = () => {
+    setCurrentPage((prev) => Math.max(prev - 1, 1));
+  };
+
+  const handleNextPage = () => {
+    setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+  };
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -48,7 +87,7 @@ export default function ProductsPage() {
                     type="text"
                     placeholder="نام محصول..."
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={handleSearchChange}
                     className="w-full pr-10"
                 />
                 <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
@@ -61,7 +100,7 @@ export default function ProductsPage() {
               </h3>
               <RadioGroup
                 defaultValue="all"
-                onValueChange={setSelectedCategory}
+                onValueChange={handleCategoryChange}
                 className="space-y-3"
               >
                 <div className="flex items-center space-x-2 space-x-reverse">
@@ -87,11 +126,34 @@ export default function ProductsPage() {
         </aside>
 
         <main className="w-full md:w-3/4 lg:w-4/5">
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+          {paginatedProducts.length > 0 ? (
+            <div className="flex flex-col gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {paginatedProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                ))}
+                </div>
+                {totalPages > 1 && (
+                    <Pagination>
+                        <PaginationContent>
+                            <PaginationItem>
+                            <PaginationPrevious
+                                onClick={handlePreviousPage}
+                                className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                            />
+                            </PaginationItem>
+                            <PaginationItem className="font-medium">
+                                صفحه {currentPage} از {totalPages}
+                            </PaginationItem>
+                            <PaginationItem>
+                            <PaginationNext
+                                onClick={handleNextPage}
+                                className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                            />
+                            </PaginationItem>
+                        </PaginationContent>
+                    </Pagination>
+                )}
             </div>
           ) : (
             <div className="text-center py-16">
