@@ -2,16 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Vazirmatn', sans-serif;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-body::-webkit-scrollbar {
-  display: none;
-}
-
 @layer base {
   :root {
     --background: 350 67% 97%;
@@ -78,6 +68,15 @@ body::-webkit-scrollbar {
   }
   h1, h2, h3, h4, h5, h6, p, div, a, span, label, button, input, textarea {
     text-align: right;
+  }
+  
+  html, body {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+  }
+
+  body::-webkit-scrollbar {
+    display: none; /* Webkit */
   }
 }
 
