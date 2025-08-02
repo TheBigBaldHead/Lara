@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -62,21 +63,21 @@ export default function ProductsPage() {
                 onValueChange={setSelectedCategory}
                 className="space-y-2"
               >
-                <div className="flex items-center space-x-2 space-x-reverse">
-                  <RadioGroupItem value="all" id="cat-all" />
-                  <Label htmlFor="cat-all" className="text-base">
+                <div className="flex items-center justify-end space-x-2 space-x-reverse">
+                  <Label htmlFor="cat-all" className="text-base cursor-pointer">
                     همه
                   </Label>
+                  <RadioGroupItem value="all" id="cat-all" />
                 </div>
                 {categories.map((category) => (
                   <div
                     key={category.id}
-                    className="flex items-center space-x-2 space-x-reverse"
+                    className="flex items-center justify-end space-x-2 space-x-reverse"
                   >
-                    <RadioGroupItem value={category.id} id={`cat-${category.id}`} />
-                    <Label htmlFor={`cat-${category.id}`} className="text-base">
+                    <Label htmlFor={`cat-${category.id}`} className="text-base cursor-pointer">
                       {category.name}
                     </Label>
+                    <RadioGroupItem value={category.id} id={`cat-${category.id}`} />
                   </div>
                 ))}
               </RadioGroup>
