@@ -1,3 +1,4 @@
+
 'use client'
 
 import * as React from 'react'
@@ -30,41 +31,43 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <Logo />
-            <SidebarTrigger className="ml-auto" />
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <Link href={item.href} legacyBehavior passHref>
-                  <SidebarMenuButton isActive={pathname === item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter>
-            <Link href="/" legacyBehavior passHref>
-                <Button variant="outline" className="w-full">
-                    <Home className="ml-2 h-4 w-4" />
-                    بازگشت به سایت
-                </Button>
-            </Link>
-        </SidebarFooter>
-      </Sidebar>
-      <SidebarInset>
-        <div className="p-4 sm:p-6 lg:p-8">
-            {children}
+        <div className="flex flex-row-reverse">
+            <Sidebar side="right">
+                <SidebarHeader>
+                <div className="flex items-center gap-2">
+                    <Logo />
+                    <SidebarTrigger className="mr-auto" />
+                </div>
+                </SidebarHeader>
+                <SidebarContent>
+                <SidebarMenu>
+                    {navItems.map((item) => (
+                    <SidebarMenuItem key={item.href}>
+                        <Link href={item.href} legacyBehavior passHref>
+                        <SidebarMenuButton isActive={pathname === item.href}>
+                            <item.icon />
+                            <span>{item.label}</span>
+                        </SidebarMenuButton>
+                        </Link>
+                    </SidebarMenuItem>
+                    ))}
+                </SidebarMenu>
+                </SidebarContent>
+                <SidebarFooter>
+                    <Link href="/" legacyBehavior passHref>
+                        <Button variant="outline" className="w-full">
+                            <Home className="ml-2 h-4 w-4" />
+                            بازگشت به سایت
+                        </Button>
+                    </Link>
+                </SidebarFooter>
+            </Sidebar>
+            <SidebarInset>
+                <div className="p-4 sm:p-6 lg:p-8">
+                    {children}
+                </div>
+            </SidebarInset>
         </div>
-      </SidebarInset>
     </SidebarProvider>
   );
 }
