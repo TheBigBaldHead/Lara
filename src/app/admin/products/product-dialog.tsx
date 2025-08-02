@@ -216,9 +216,9 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 </FormItem>
               )}
             />
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
+            <DialogFooter className="gap-2 sm:gap-0">
               <Button type="submit">ذخیره</Button>
+              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
             </DialogFooter>
           </form>
         </Form>
