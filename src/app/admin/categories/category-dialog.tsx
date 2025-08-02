@@ -45,12 +45,14 @@ export function CategoryDialog({ isOpen, onOpenChange, onSave, category }: Categ
   });
 
   useEffect(() => {
-    if (category) {
-      form.reset(category);
-    } else {
-        form.reset({ name: '' });
+    if (isOpen) {
+        if (category) {
+          form.reset(category);
+        } else {
+            form.reset({ name: '' });
+        }
     }
-  }, [category, form]);
+  }, [category, form, isOpen]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const newCategory: Category = {
@@ -70,7 +72,7 @@ export function CategoryDialog({ isOpen, onOpenChange, onSave, category }: Categ
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-4">
             <FormField
               control={form.control}
               name="name"
@@ -85,8 +87,8 @@ export function CategoryDialog({ isOpen, onOpenChange, onSave, category }: Categ
               )}
             />
             <DialogFooter>
-              <Button type="submit">ذخیره</Button>
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
+              <Button type="submit">ذخیره</Button>
             </DialogFooter>
           </form>
         </Form>

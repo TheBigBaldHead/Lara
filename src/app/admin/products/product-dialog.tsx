@@ -67,23 +67,25 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
   });
 
   useEffect(() => {
-    if (product) {
-      form.reset({
-        ...product,
-        features: product.features.join(', '),
-      });
-    } else {
-        form.reset({
-            name: '',
-            description: '',
-            price: 0,
-            discountPrice: undefined,
-            categoryId: undefined,
-            isAvailable: true,
-            features: '',
-        });
+    if (isOpen) {
+        if (product) {
+          form.reset({
+            ...product,
+            features: product.features.join(', '),
+          });
+        } else {
+            form.reset({
+                name: '',
+                description: '',
+                price: 0,
+                discountPrice: undefined,
+                categoryId: undefined,
+                isAvailable: true,
+                features: '',
+            });
+        }
     }
-  }, [product, form]);
+  }, [product, form, isOpen]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const newProduct: Product = {
@@ -105,7 +107,7 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-4">
             <FormField
               control={form.control}
               name="name"
@@ -199,24 +201,24 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
               control={form.control}
               name="isAvailable"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-end gap-4 space-y-0 rounded-lg border p-4">
-                   <FormControl>
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                   <div className="space-y-0.5">
+                    <FormLabel className="text-base">
+                      موجود در انبار
+                    </FormLabel>
+                  </div>
+                  <FormControl>
                     <Switch
                       checked={field.value}
                       onCheckedChange={field.onChange}
                     />
                   </FormControl>
-                  <div className="space-y-0.5">
-                    <FormLabel className="text-base">
-                      موجود در انبار
-                    </FormLabel>
-                  </div>
                 </FormItem>
               )}
             />
             <DialogFooter>
-              <Button type="submit">ذخیره</Button>
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
+              <Button type="submit">ذخیره</Button>
             </DialogFooter>
           </form>
         </Form>
@@ -224,4 +226,3 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
     </Dialog>
   );
 }
-
