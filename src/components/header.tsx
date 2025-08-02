@@ -13,10 +13,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
   { href: '/', label: 'خانه' },
-  { href: '/#products', label: 'محصولات' },
+  { href: '/products', label: 'محصولات' },
   { href: '/admin', label: 'پنل ادمین' },
 ];
 
@@ -74,10 +75,11 @@ const Header = () => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
              <div className="flex md:hidden">
                 <Logo />
             </div>
+            <ThemeToggle />
             <Button variant="ghost" size="icon" onClick={() => setCartOpen(true)}>
               <div className="relative">
                 <ShoppingCart className="h-6 w-6" />
