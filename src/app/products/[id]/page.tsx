@@ -1,3 +1,4 @@
+
 'use client';
 
 import { products } from '@/lib/mock-data';
@@ -74,7 +75,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             {product.stock > 0 ? (
               <Badge variant="secondary" className="border-green-300">
                 <CheckCircle className="ml-1 h-4 w-4 text-green-500" />
-                {`موجود در انبار (${product.stock} عدد)`}
+                موجود در انبار
               </Badge>
             ) : (
               <Badge variant="destructive">
