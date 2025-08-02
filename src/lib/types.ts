@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   discountPrice?: number;
   images: string[];
-  isAvailable: boolean;
+  stock: number;
   features: string[];
   categoryId: string;
 }

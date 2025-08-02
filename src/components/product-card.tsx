@@ -69,9 +69,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0">
-        <Button onClick={handleAddToCart} disabled={!product.isAvailable} className="w-full">
+        <Button onClick={handleAddToCart} disabled={product.stock === 0} className="w-full">
           <ShoppingCart className="ml-2 h-4 w-4" />
-          {product.isAvailable ? 'افزودن به سبد' : 'ناموجود'}
+          {product.stock > 0 ? 'افزودن به سبد' : 'ناموجود'}
         </Button>
       </CardFooter>
     </Card>

@@ -122,7 +122,7 @@ export default function AdminProductsPage() {
                                 <TableHead>نام محصول</TableHead>
                                 <TableHead>دسته‌بندی</TableHead>
                                 <TableHead>قیمت</TableHead>
-                                <TableHead>وضعیت</TableHead>
+                                <TableHead>موجودی</TableHead>
                                 <TableHead>
                                     <span className="sr-only">عملیات</span>
                                 </TableHead>
@@ -135,8 +135,8 @@ export default function AdminProductsPage() {
                                     <TableCell>{getCategoryName(product.categoryId)}</TableCell>
                                     <TableCell>{formatPrice(product.discountPrice || product.price)}</TableCell>
                                     <TableCell>
-                                        <Badge variant={product.isAvailable ? "default" : "destructive"} className={product.isAvailable ? "bg-green-100 text-green-800" : ""}>
-                                            {product.isAvailable ? 'موجود' : 'ناموجود'}
+                                        <Badge variant={product.stock > 0 ? "default" : "destructive"} className={product.stock > 0 ? "bg-green-100 text-green-800" : ""}>
+                                            {product.stock > 0 ? product.stock : 'ناموجود'}
                                         </Badge>
                                     </TableCell>
                                     <TableCell>

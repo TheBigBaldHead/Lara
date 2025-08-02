@@ -24,7 +24,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -47,8 +46,8 @@ const formSchema = z.object({
   description: z.string().min(10, { message: "توضیحات محصول باید حداقل ۱۰ کاراکتر باشد." }),
   price: z.coerce.number().min(0, { message: "قیمت باید یک عدد مثبت باشد." }),
   discountPrice: z.coerce.number().optional(),
+  stock: z.coerce.number().min(0, { message: "موجودی باید یک عدد مثبت باشد." }),
   categoryId: z.string({ required_error: "انتخاب دسته‌بندی الزامی است." }),
-  isAvailable: z.boolean().default(true),
   features: z.string().optional(),
 });
 
@@ -60,8 +59,8 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
         description: '',
         price: 0,
         discountPrice: undefined,
+        stock: 0,
         categoryId: undefined,
-        isAvailable: true,
         features: '',
     },
   });
@@ -79,8 +78,8 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 description: '',
                 price: 0,
                 discountPrice: undefined,
+                stock: 0,
                 categoryId: undefined,
-                isAvailable: true,
                 features: '',
             });
         }
@@ -162,28 +161,43 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                   )}
                 />
             </div>
-             <FormField
-              control={form.control}
-              name="categoryId"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>دسته‌بندی</FormLabel>
-                    <Select dir="rtl" onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                            <SelectTrigger>
-                                <SelectValue placeholder="یک دسته‌بندی انتخاب کنید" />
-                            </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                            {categories.map(cat => (
-                                <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+             <div className="grid grid-cols-2 gap-4">
+                <FormField
+                    control={form.control}
+                    name="categoryId"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>دسته‌بندی</FormLabel>
+                            <Select dir="rtl" onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="یک دسته‌بندی انتخاب کنید" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {categories.map(cat => (
+                                        <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                <FormField
+                control={form.control}
+                name="stock"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>تعداد موجودی</FormLabel>
+                    <FormControl>
+                        <Input type="number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+            </div>
             <FormField
               control={form.control}
               name="features"
@@ -197,28 +211,9 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 </FormItem>
               )}
             />
-             <FormField
-              control={form.control}
-              name="isAvailable"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                   <div className="space-y-0.5">
-                    <FormLabel className="text-base">
-                      موجود در انبار
-                    </FormLabel>
-                  </div>
-                  <FormControl>
-                    <Switch
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
-            <DialogFooter className="gap-2 sm:gap-0 sm:justify-end pt-4">
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
+            <DialogFooter className="gap-2 sm:gap-0 sm:justify-start pt-4">
               <Button type="submit">ذخیره</Button>
+              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
             </DialogFooter>
           </form>
         </Form>

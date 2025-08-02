@@ -71,10 +71,10 @@ export default function ProductPage({ params }: ProductPageProps) {
           <h1 className="text-4xl font-headline font-bold mb-4">{product.name}</h1>
           
           <div className="flex items-center gap-4 mb-6">
-            {product.isAvailable ? (
+            {product.stock > 0 ? (
               <Badge variant="default" className="bg-green-100 text-green-800 border-green-300">
                 <CheckCircle className="ml-1 h-4 w-4" />
-                موجود در انبار
+                {`موجود در انبار (${product.stock} عدد)`}
               </Badge>
             ) : (
               <Badge variant="destructive">
@@ -106,7 +106,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             )}
           </div>
           
-          <Button onClick={handleAddToCart} size="lg" disabled={!product.isAvailable} className="w-full md:w-auto">
+          <Button onClick={handleAddToCart} size="lg" disabled={product.stock === 0} className="w-full md:w-auto">
             <ShoppingCart className="ml-2 h-5 w-5" />
             افزودن به سبد خرید
           </Button>
