@@ -29,8 +29,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {navItems.map((item) => (
             <Link key={item.href} href={item.href} legacyBehavior passHref>
                 <a className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary cursor-pointer",
-                    pathname === item.href && "bg-muted text-primary"
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary-foreground dark:hover:text-primary cursor-pointer",
+                    pathname === item.href && "bg-muted text-primary-foreground dark:text-primary"
                 )}>
                     <item.icon className="h-4 w-4" />
                     {item.label}
