@@ -107,7 +107,7 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-4">
             <FormField
               control={form.control}
               name="name"
@@ -168,7 +168,7 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>دسته‌بندی</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select dir="rtl" onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
                                 <SelectValue placeholder="یک دسته‌بندی انتخاب کنید" />
@@ -216,7 +216,7 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 </FormItem>
               )}
             />
-            <DialogFooter className="gap-2 sm:gap-0 sm:justify-end">
+            <DialogFooter className="gap-2 sm:gap-0 sm:justify-end pt-4">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
               <Button type="submit">ذخیره</Button>
             </DialogFooter>
