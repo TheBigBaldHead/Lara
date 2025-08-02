@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -20,7 +20,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { products, categories } from "@/lib/mock-data"
 import type { Product } from '@/lib/types';
-import { PlusCircle, MoreHorizontal } from "lucide-react"
+import { PlusCircle, MoreHorizontal, Search } from "lucide-react"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -29,10 +29,17 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ProductDialog } from './product-dialog';
+import { Input } from '@/components/ui/input';
 
 export default function AdminProductsPage() {
     const [dialogOpen, setDialogOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(undefined);
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const filteredProducts = useMemo(() => {
+        if (!searchQuery) return products;
+        return products.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    }, [searchQuery]);
 
     const getCategoryName = (categoryId: string) => {
         return categories.find(c => c.id === categoryId)?.name || 'نامشخص';
@@ -53,9 +60,6 @@ export default function AdminProductsPage() {
     }
 
     const handleSaveProduct = (product: Product) => {
-        // Here you would typically handle the logic to save the product
-        // (e.g., send a request to your backend).
-        // For this mock example, we'll just log it.
         console.log("Saving product:", product);
         setDialogOpen(false);
     }
@@ -72,6 +76,15 @@ export default function AdminProductsPage() {
                     </Button>
                 </CardHeader>
                 <CardContent>
+                    <div className="mb-4 relative">
+                        <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                        <Input
+                            placeholder="جستجوی محصول..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="pr-10"
+                        />
+                    </div>
                      <Table>
                         <TableHeader>
                             <TableRow>
@@ -85,7 +98,7 @@ export default function AdminProductsPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {products.map((product) => (
+                            {filteredProducts.map((product) => (
                                 <TableRow key={product.id}>
                                     <TableCell className="font-medium">{product.name}</TableCell>
                                     <TableCell>{getCategoryName(product.categoryId)}</TableCell>
@@ -105,8 +118,8 @@ export default function AdminProductsPage() {
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
                                                 <DropdownMenuLabel>عملیات</DropdownMenuLabel>
-                                                <DropdownMenuItem onClick={() => handleEditProduct(product)}>ویرایش</DropdownMenuItem>
-                                                <DropdownMenuItem>حذف</DropdownMenuItem>
+                                                <DropdownMenuItem onClick={() => handleEditProduct(product)} className="cursor-pointer justify-end">ویرایش</DropdownMenuItem>
+                                                <DropdownMenuItem className="cursor-pointer justify-end">حذف</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
