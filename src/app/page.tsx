@@ -17,7 +17,7 @@ export default function LandingPage() {
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
               <div className="flex flex-col justify-center space-y-4 text-center lg:text-right">
                 <div className="space-y-2">
-                   <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">
+                   <div className="inline-block rounded-lg bg-secondary text-secondary-foreground px-3 py-1 text-sm">
                     فروشگاه آنلاین لارا
                   </div>
                   <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">

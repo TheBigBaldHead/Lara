@@ -57,12 +57,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
               <p className="text-muted-foreground line-through">
                 {formatPrice(product.price)}
               </p>
-              <p className="text-lg font-bold text-primary-foreground">
+              <p className="text-lg font-bold text-foreground">
                 {formatPrice(product.discountPrice)}
               </p>
             </div>
           ) : (
-            <p className="text-lg font-bold text-primary-foreground">
+            <p className="text-lg font-bold text-foreground">
               {formatPrice(product.price)}
             </p>
           )}

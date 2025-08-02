@@ -135,7 +135,7 @@ export default function AdminProductsPage() {
                                     <TableCell>{getCategoryName(product.categoryId)}</TableCell>
                                     <TableCell>{formatPrice(product.discountPrice || product.price)}</TableCell>
                                     <TableCell>
-                                        <Badge variant={product.stock > 0 ? "default" : "destructive"} className={product.stock > 0 ? "bg-green-100 text-green-800" : ""}>
+                                        <Badge variant={product.stock > 0 ? "secondary" : "destructive"}>
                                             {product.stock > 0 ? product.stock : 'ناموجود'}
                                         </Badge>
                                     </TableCell>

@@ -27,7 +27,7 @@ export default function ProductsPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <header className="text-center mb-12">
-        <h1 className="text-4xl font-headline font-bold text-gray-800 dark:text-white">
+        <h1 className="text-4xl font-headline font-bold text-foreground">
           محصولات ما
         </h1>
         <p className="text-lg text-muted-foreground mt-2">
@@ -48,7 +48,7 @@ export default function ProductsPage() {
                 placeholder="جستجو در محصولات..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pr-10 bg-white dark:bg-gray-800"
+                className="w-full pr-10"
               />
               <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             </div>

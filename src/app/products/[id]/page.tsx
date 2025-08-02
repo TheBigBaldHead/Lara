@@ -72,8 +72,8 @@ export default function ProductPage({ params }: ProductPageProps) {
           
           <div className="flex items-center gap-4 mb-6">
             {product.stock > 0 ? (
-              <Badge variant="default" className="bg-green-100 text-green-800 border-green-300">
-                <CheckCircle className="ml-1 h-4 w-4" />
+              <Badge variant="secondary" className="border-green-300">
+                <CheckCircle className="ml-1 h-4 w-4 text-green-500" />
                 {`موجود در انبار (${product.stock} عدد)`}
               </Badge>
             ) : (
@@ -95,12 +95,12 @@ export default function ProductPage({ params }: ProductPageProps) {
                 <p className="text-xl text-muted-foreground line-through">
                   {formatPrice(product.price)}
                 </p>
-                <p className="text-3xl font-bold text-primary-foreground">
+                <p className="text-3xl font-bold text-foreground">
                   {formatPrice(product.discountPrice)}
                 </p>
               </div>
             ) : (
-              <p className="text-3xl font-bold text-primary-foreground">
+              <p className="text-3xl font-bold text-foreground">
                 {formatPrice(product.price)}
               </p>
             )}
