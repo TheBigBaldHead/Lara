@@ -70,7 +70,7 @@ body::-webkit-scrollbar {
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border font-body;
   }
   body {
     @apply bg-background text-foreground;
