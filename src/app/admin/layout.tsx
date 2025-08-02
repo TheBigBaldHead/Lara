@@ -25,10 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const NavContent = () => (
      <nav className="flex flex-col gap-4">
-        <div className="p-4 border-b">
-            <Logo />
-        </div>
-        <div className="flex-1 p-4">
+        <div className="flex-1 p-4 pt-8">
             {navItems.map((item) => (
             <Link key={item.href} href={item.href} legacyBehavior passHref>
                 <a className={cn(
@@ -53,7 +50,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   )
 
   return (
-    <div className="grid min-h-screen w-full md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_280px]">
+    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+         <div className="hidden border-l bg-muted/40 md:block">
+            <div className="flex h-full max-h-screen flex-col gap-2">
+               <NavContent />
+            </div>
+        </div>
         <div className="flex flex-col">
             <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6 md:hidden">
                  <Sheet>
@@ -68,6 +70,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="right" className="flex flex-col p-0">
+                         <div className="p-4 border-b">
+                            <Logo />
+                        </div>
                         <NavContent />
                     </SheetContent>
                 </Sheet>
@@ -78,11 +83,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
                 {children}
             </main>
-        </div>
-        <div className="hidden border-r bg-muted/40 md:block">
-            <div className="flex h-full max-h-screen flex-col gap-2">
-               <NavContent />
-            </div>
         </div>
     </div>
   );
