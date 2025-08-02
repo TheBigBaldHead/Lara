@@ -2,14 +2,10 @@
 'use client';
 
 import { products } from '@/lib/mock-data';
-import type { Product } from '@/lib/types';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle, ShoppingCart, XCircle } from 'lucide-react';
-import { useCart } from '@/hooks/use-cart';
-import { toast } from '@/hooks/use-toast';
+import { CheckCircle, XCircle } from 'lucide-react';
 import {
   Carousel,
   CarouselContent,
@@ -26,7 +22,6 @@ type ProductPageProps = {
 
 export default function ProductPage({ params }: ProductPageProps) {
   const product = products.find((p) => p.id === params.id);
-  const { addItem } = useCart();
 
   if (!product) {
     notFound();
@@ -36,14 +31,6 @@ export default function ProductPage({ params }: ProductPageProps) {
     return new Intl.NumberFormat('fa-IR').format(price) + ' تومان';
   };
   
-  const handleAddToCart = () => {
-    addItem(product);
-    toast({
-      title: "محصول اضافه شد",
-      description: `"${product.name}" به سبد خرید شما اضافه شد.`,
-    })
-  }
-
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
@@ -75,7 +62,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             {product.stock > 0 ? (
               <Badge variant="secondary" className="border-green-300">
                 <CheckCircle className="ml-1 h-4 w-4 text-green-500" />
-                موجود در انبار
+                موجود
               </Badge>
             ) : (
               <Badge variant="destructive">
@@ -83,7 +70,6 @@ export default function ProductPage({ params }: ProductPageProps) {
                 ناموجود
               </Badge>
             )}
-            {product.discountPrice && <Badge variant="destructive">تخفیف ویژه</Badge>}
           </div>
 
           <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
@@ -91,27 +77,11 @@ export default function ProductPage({ params }: ProductPageProps) {
           </p>
 
           <div className="mb-8 text-left">
-            {product.discountPrice ? (
-              <div className="flex flex-col items-start gap-1">
-                <p className="text-xl text-muted-foreground line-through">
-                  {formatPrice(product.price)}
-                </p>
-                <p className="text-3xl font-bold text-foreground">
-                  {formatPrice(product.discountPrice)}
-                </p>
-              </div>
-            ) : (
-              <p className="text-3xl font-bold text-foreground">
-                {formatPrice(product.price)}
-              </p>
-            )}
+            <p className="text-3xl font-bold text-foreground">
+              {formatPrice(product.price)}
+            </p>
           </div>
           
-          <Button onClick={handleAddToCart} size="lg" disabled={product.stock === 0} className="w-full md:w-auto">
-            <ShoppingCart className="ml-2 h-5 w-5" />
-            افزودن به سبد خرید
-          </Button>
-
           <div className="mt-10 border-t pt-6">
             <h3 className="text-xl font-headline font-semibold mb-3">ویژگی‌ها:</h3>
             <ul className="space-y-2 list-disc list-inside text-muted-foreground">

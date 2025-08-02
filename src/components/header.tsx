@@ -1,18 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingCart, User, PanelLeft } from 'lucide-react';
+import { User, PanelLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Logo from './logo';
-import { useCart } from '@/hooks/use-cart';
-import CartSheet from './cart-sheet';
 import { useState } from 'react';
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
 
 const navLinks = [
@@ -22,8 +19,6 @@ const navLinks = [
 ];
 
 const Header = () => {
-  const { totalItems } = useCart();
-  const [isCartOpen, setCartOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -80,17 +75,6 @@ const Header = () => {
                 <Logo />
             </div>
             <ThemeToggle />
-            <Button variant="ghost" size="icon" onClick={() => setCartOpen(true)}>
-              <div className="relative">
-                <ShoppingCart className="h-6 w-6" />
-                {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
-                    {totalItems}
-                  </span>
-                )}
-              </div>
-              <span className="sr-only">سبد خرید</span>
-            </Button>
             <Button variant="ghost" size="icon">
               <User className="h-6 w-6" />
               <span className="sr-only">حساب کاربری</span>
@@ -98,7 +82,6 @@ const Header = () => {
           </div>
         </div>
       </header>
-      <CartSheet isOpen={isCartOpen} onOpenChange={setCartOpen} />
     </>
   );
 };

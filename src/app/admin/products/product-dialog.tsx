@@ -45,7 +45,6 @@ const formSchema = z.object({
   name: z.string().min(2, { message: "نام محصول باید حداقل ۲ کاراکتر باشد." }),
   description: z.string().min(10, { message: "توضیحات محصول باید حداقل ۱۰ کاراکتر باشد." }),
   price: z.coerce.number().min(0, { message: "قیمت باید یک عدد مثبت باشد." }),
-  discountPrice: z.coerce.number().optional(),
   stock: z.coerce.number().min(0, { message: "موجودی باید یک عدد مثبت باشد." }),
   categoryId: z.string({ required_error: "انتخاب دسته‌بندی الزامی است." }),
   features: z.string().optional(),
@@ -58,7 +57,6 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
         name: '',
         description: '',
         price: 0,
-        discountPrice: undefined,
         stock: 0,
         categoryId: undefined,
         features: '',
@@ -77,7 +75,6 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 name: '',
                 description: '',
                 price: 0,
-                discountPrice: undefined,
                 stock: 0,
                 categoryId: undefined,
                 features: '',
@@ -133,34 +130,19 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 </FormItem>
               )}
             />
-            <div className="grid grid-cols-2 gap-4">
-                 <FormField
-                  control={form.control}
-                  name="price"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>قیمت (تومان)</FormLabel>
-                      <FormControl>
-                        <Input type="number" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="discountPrice"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>قیمت با تخفیف (تومان)</FormLabel>
-                      <FormControl>
-                        <Input type="number" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-            </div>
+            <FormField
+              control={form.control}
+              name="price"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>قیمت (تومان)</FormLabel>
+                  <FormControl>
+                    <Input type="number" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
              <div className="grid grid-cols-2 gap-4">
                 <FormField
                     control={form.control}
@@ -211,7 +193,7 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 </FormItem>
               )}
             />
-            <DialogFooter className="gap-2 sm:gap-4 sm:justify-end pt-4">
+            <DialogFooter className="gap-2 sm:gap-4 sm:justify-start pt-4">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
               <Button type="submit">ذخیره</Button>
             </DialogFooter>

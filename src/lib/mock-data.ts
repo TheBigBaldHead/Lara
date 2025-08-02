@@ -14,7 +14,6 @@ export const products: Product[] = [
     description:
       'این پیراهن زیبا با پارچه حریر و طرح گل‌های بهاری، انتخابی عالی برای مهمانی‌ها و مجالس است. طراحی منحصر به فرد و دوخت تمیز آن، شما را در هر جمعی متمایز می‌کند.',
     price: 1200000,
-    discountPrice: 950000,
     images: ['https://placehold.co/600x800.png', 'https://placehold.co/600x800.png', 'https://placehold.co/600x800.png'],
     stock: 15,
     features: ['پارچه حریر درجه یک', 'آستین بلند', 'یقه گرد', 'مناسب فصل بهار و تابستان'],
@@ -48,7 +47,6 @@ export const products: Product[] = [
     description:
       'یکی از مشهورترین و کلاسیک‌ترین عطرهای زنانه جهان. با رایحه‌ای گرم و گلی که حس لوکس بودن و زنانگی را القا می‌کند.',
     price: 5800000,
-    discountPrice: 5500000,
     images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
     stock: 5,
     features: ['رایحه گرم و گلی', 'ماندگاری بالا', 'حجم ۱۰۰ میلی‌لیتر', 'ساخت فرانسه'],
@@ -69,7 +67,6 @@ export const products: Product[] = [
     name: 'کفش پاشنه بلند مجلسی',
     description: 'کفش پاشنه بلند ورنی با طراحی کلاسیک و رنگ مشکی. مناسب برای ست کردن با انواع لباس‌های مجلسی.',
     price: 1100000,
-    discountPrice: 990000,
     images: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
     stock: 0,
     features: ['جنس ورنی', 'پاشنه ۱۰ سانتی‌متری', 'کفی نرم و راحت', 'رنگ مشکی'],

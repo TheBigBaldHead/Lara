@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { CartProvider } from '@/hooks/use-cart';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -42,11 +41,9 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-          <CartProvider>
             <Header />
             <main className="flex-grow">{children}</main>
             <Footer />
-          </CartProvider>
         </ThemeProvider>
         <Toaster />
       </body>
