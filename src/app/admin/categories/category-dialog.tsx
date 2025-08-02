@@ -86,7 +86,7 @@ export function CategoryDialog({ isOpen, onOpenChange, onSave, category }: Categ
                 </FormItem>
               )}
             />
-            <DialogFooter className="gap-2 sm:gap-0 sm:justify-end">
+            <DialogFooter className="gap-2 sm:gap-0 sm:justify-end pt-4">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
               <Button type="submit">ذخیره</Button>
             </DialogFooter>

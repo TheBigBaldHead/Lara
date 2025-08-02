@@ -211,9 +211,9 @@ export function ProductDialog({ isOpen, onOpenChange, onSave, product }: Product
                 </FormItem>
               )}
             />
-            <DialogFooter className="gap-2 sm:gap-0 sm:justify-start pt-4">
-              <Button type="submit">ذخیره</Button>
+            <DialogFooter className="gap-2 sm:gap-0 sm:justify-end pt-4">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>لغو</Button>
+              <Button type="submit">ذخیره</Button>
             </DialogFooter>
           </form>
         </Form>
