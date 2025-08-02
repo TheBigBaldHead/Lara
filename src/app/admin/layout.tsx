@@ -5,20 +5,14 @@ import * as React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  SidebarProvider,
-  Sidebar,
-  SidebarHeader,
-  SidebarContent,
-  SidebarFooter,
-  SidebarTrigger,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarInset,
-} from '@/components/ui/sidebar'
-import { Home, LayoutGrid, List, Package } from 'lucide-react'
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+import { Home, LayoutGrid, List, Package, PanelLeft } from 'lucide-react'
 import Logo from '@/components/logo'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -29,43 +23,67 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: List },
   ];
 
+  const NavContent = () => (
+     <nav className="flex flex-col gap-4">
+        <div className="p-4 border-b">
+            <Logo />
+        </div>
+        <div className="flex-1 p-4">
+            {navItems.map((item) => (
+            <Link key={item.href} href={item.href} legacyBehavior passHref>
+                <a className={cn(
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary",
+                    pathname === item.href && "bg-muted text-primary"
+                )}>
+                    <item.icon className="h-4 w-4" />
+                    {item.label}
+                </a>
+            </Link>
+            ))}
+        </div>
+        <div className="mt-auto p-4 border-t">
+             <Link href="/" legacyBehavior passHref>
+                <Button variant="outline" className="w-full">
+                    <Home className="ml-2 h-4 w-4" />
+                    بازگشت به سایت
+                </Button>
+            </Link>
+        </div>
+    </nav>
+  )
+
   return (
-    <SidebarProvider>
-        <div className="flex min-h-screen">
-            <Sidebar side="right">
-                <SidebarHeader>
-                <div className="flex items-center gap-2">
-                    <Logo />
-                    <SidebarTrigger className="mr-auto" />
-                </div>
-                </SidebarHeader>
-                <SidebarContent>
-                <SidebarMenu>
-                    {navItems.map((item) => (
-                    <SidebarMenuItem key={item.href}>
-                        <Link href={item.href} legacyBehavior passHref>
-                        <SidebarMenuButton isActive={pathname === item.href}>
-                            <item.icon />
-                            <span>{item.label}</span>
-                        </SidebarMenuButton>
-                        </Link>
-                    </SidebarMenuItem>
-                    ))}
-                </SidebarMenu>
-                </SidebarContent>
-                <SidebarFooter>
-                    <Link href="/" legacyBehavior passHref>
-                        <Button variant="outline" className="w-full">
-                            <Home className="ml-2 h-4 w-4" />
-                            بازگشت به سایت
+    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+        <div className="hidden border-l bg-muted/40 md:block">
+            <div className="flex h-full max-h-screen flex-col gap-2">
+               <NavContent />
+            </div>
+        </div>
+        <div className="flex flex-col">
+            <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-4 lg:h-[60px] lg:px-6 md:hidden">
+                 <Sheet>
+                    <SheetTrigger asChild>
+                        <Button
+                        variant="outline"
+                        size="icon"
+                        className="shrink-0"
+                        >
+                        <PanelLeft className="h-5 w-5" />
+                        <span className="sr-only">Toggle navigation menu</span>
                         </Button>
-                    </Link>
-                </SidebarFooter>
-            </Sidebar>
-             <main className="flex-1 p-4 sm:p-6 lg:p-8">
+                    </SheetTrigger>
+                    <SheetContent side="right" className="flex flex-col p-0">
+                        <NavContent />
+                    </SheetContent>
+                </Sheet>
+                <div className='flex-1 text-left'>
+                  <Logo />
+                </div>
+            </header>
+            <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
                 {children}
             </main>
         </div>
-    </SidebarProvider>
+    </div>
   );
 }
