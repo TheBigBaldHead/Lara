@@ -8,6 +8,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from "@/components/ui/card"
 import {
   Table,
@@ -17,6 +18,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 import { products, categories } from "@/lib/mock-data"
 import type { Category } from '@/lib/types';
 import { PlusCircle, MoreHorizontal, Search } from "lucide-react"
@@ -30,15 +38,26 @@ import {
 import { CategoryDialog } from './category-dialog';
 import { Input } from '@/components/ui/input';
 
+const ITEMS_PER_PAGE = 5;
+
 export default function AdminCategoriesPage() {
     const [dialogOpen, setDialogOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category | undefined>(undefined);
     const [searchQuery, setSearchQuery] = useState('');
+    const [currentPage, setCurrentPage] = useState(1);
 
     const filteredCategories = useMemo(() => {
         if (!searchQuery) return categories;
         return categories.filter(c => c.name.toLowerCase().includes(searchQuery.toLowerCase()));
     }, [searchQuery]);
+
+    const totalPages = Math.ceil(filteredCategories.length / ITEMS_PER_PAGE);
+
+    const paginatedCategories = useMemo(() => {
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const endIndex = startIndex + ITEMS_PER_PAGE;
+        return filteredCategories.slice(startIndex, endIndex);
+    }, [filteredCategories, currentPage]);
 
     const getProductCountForCategory = (categoryId: string) => {
         return products.filter(p => p.categoryId === categoryId).length;
@@ -58,6 +77,14 @@ export default function AdminCategoriesPage() {
         console.log("Saving category:", category);
         setDialogOpen(false);
     }
+    
+    const handlePreviousPage = () => {
+        setCurrentPage((prev) => Math.max(prev - 1, 1));
+    };
+
+    const handleNextPage = () => {
+        setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+    };
 
     return (
         <>
@@ -75,7 +102,10 @@ export default function AdminCategoriesPage() {
                         <Input
                             placeholder="جستجوی دسته‌بندی..."
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => {
+                                setSearchQuery(e.target.value);
+                                setCurrentPage(1);
+                            }}
                             className="pr-10"
                         />
                     </div>
@@ -90,7 +120,7 @@ export default function AdminCategoriesPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {filteredCategories.map((category) => (
+                            {paginatedCategories.map((category) => (
                                 <TableRow key={category.id}>
                                     <TableCell className="font-medium">{category.name}</TableCell>
                                     <TableCell>{getProductCountForCategory(category.id)}</TableCell>
@@ -114,6 +144,32 @@ export default function AdminCategoriesPage() {
                         </TableBody>
                     </Table>
                 </CardContent>
+                <CardFooter>
+                    <div className="text-xs text-muted-foreground">
+                        نمایش <strong>{paginatedCategories.length}</strong> از <strong>{filteredCategories.length}</strong> دسته‌بندی
+                    </div>
+                     {totalPages > 1 && (
+                        <Pagination>
+                            <PaginationContent>
+                                <PaginationItem>
+                                <PaginationPrevious
+                                    onClick={handlePreviousPage}
+                                    className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                                />
+                                </PaginationItem>
+                                <PaginationItem className="font-medium">
+                                    صفحه {currentPage} از {totalPages}
+                                </PaginationItem>
+                                <PaginationItem>
+                                <PaginationNext
+                                    onClick={handleNextPage}
+                                    className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                                />
+                                </PaginationItem>
+                            </PaginationContent>
+                        </Pagination>
+                    )}
+                </CardFooter>
             </Card>
              <CategoryDialog 
                 isOpen={dialogOpen}
