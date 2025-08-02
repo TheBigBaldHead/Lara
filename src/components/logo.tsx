@@ -1,34 +1,9 @@
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
-
-const Star = ({ className }: { className?: string }) => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={cn("stroke-current", className)}
-    >
-      <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" />
-    </svg>
-);
-
 
 const Logo = () => {
   return (
     <Link href="/" className="flex items-center gap-2 text-primary">
-      <div className="flex gap-0.5">
-        <Star className="w-5 h-5" />
-        <Star className="w-5 h-5 -translate-y-1" />
-        <Star className="w-5 h-5" />
-        <Star className="w-5 h-5 -translate-y-1" />
-      </div>
-      <span className="font-headline text-3xl font-bold text-gray-800 dark:text-white tracking-wider">
+       <span className="font-headline text-3xl font-bold text-gray-800 dark:text-white tracking-wider">
         لارا
       </span>
     </Link>
