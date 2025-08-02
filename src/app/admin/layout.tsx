@@ -31,7 +31,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <SidebarProvider>
-        <div className="flex flex-row-reverse">
+        <div className="flex">
+            <SidebarInset>
+                <div className="p-4 sm:p-6 lg:p-8">
+                    {children}
+                </div>
+            </SidebarInset>
             <Sidebar side="right">
                 <SidebarHeader>
                 <div className="flex items-center gap-2">
@@ -62,11 +67,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     </Link>
                 </SidebarFooter>
             </Sidebar>
-            <SidebarInset>
-                <div className="p-4 sm:p-6 lg:p-8">
-                    {children}
-                </div>
-            </SidebarInset>
         </div>
     </SidebarProvider>
   );
