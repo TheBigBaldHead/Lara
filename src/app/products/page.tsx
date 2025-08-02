@@ -99,6 +99,7 @@ export default function ProductsPage() {
                 دسته‌بندی‌ها
               </h3>
               <RadioGroup
+                dir="rtl"
                 defaultValue="all"
                 onValueChange={handleCategoryChange}
                 className="space-y-3"
